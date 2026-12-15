@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Cabinet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="room" aria-label="Retro arcade cabinet">
+    <button class="hamburger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <aside class="menu-drawer" id="sideMenu" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker">CABINET SYSTEM</span>
+          <h2>Arcade Controls</h2>
+        </div>
+        <button class="close-menu" id="menuClose" type="button" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="menu-tabs" aria-label="Menu tabs">
+        <button class="tab-button active" type="button" data-tab="games" aria-selected="true">Games</button>
+        <button class="tab-button" type="button" data-tab="controls" aria-selected="false">Controls</button>
+        <button class="tab-button" type="button" data-tab="manual" aria-selected="false">Manual</button>
+      </nav>
+
+      <div class="tab-viewport">
+        <section class="tab-panel active" id="tab-games" data-panel="games">
+          <h3>Game Selection</h3>
+          <div class="console-list">
+            <label>Wii <select data-console="Wii"><option>Placeholder Wii Game 1</option><option>Placeholder Wii Game 2</option><option>Placeholder Wii Game 3</option></select></label>
+            <label>Wii U <select data-console="Wii U"><option>Placeholder Wii U Game 1</option><option>Placeholder Wii U Game 2</option><option>Placeholder Wii U Game 3</option></select></label>
+            <label>Nintendo Switch <select data-console="Nintendo Switch"><option>Placeholder Switch Game 1</option><option>Placeholder Switch Game 2</option><option>Placeholder Switch Game 3</option></select></label>
+            <label>Nintendo DS <select data-console="Nintendo DS"><option>Placeholder DS Game 1</option><option>Placeholder DS Game 2</option><option>Placeholder DS Game 3</option></select></label>
+            <label>Web Games <select data-console="Web Games"><option>Placeholder Web Game 1</option><option>Placeholder Web Game 2</option><option>Placeholder Web Game 3</option></select></label>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-controls" data-panel="controls">
+          <h3>Controls and Functions</h3>
+          <div class="status-grid" aria-live="polite">
+            <div><span>Power</span><strong id="powerStatus">ON</strong></div>
+            <div><span>Mode</span><strong id="modeStatus">Gameplay</strong></div>
+            <div><span>Randomize</span><strong id="randomStatus">OFF</strong></div>
+          </div>
+          <ul class="control-reference">
+            <li><kbd>&uarr;</kbd><span>Previous game</span></li>
+            <li><kbd>&darr;</kbd><span>Next game</span></li>
+            <li><kbd>&larr;</kbd><span>Previous clip</span></li>
+            <li><kbd>&rarr;</kbd><span>Next clip</span></li>
+            <li><kbd>A</kbd><span>Previous console</span></li>
+            <li><kbd>S</kbd><span>Next console</span></li>
+            <li><kbd>Z</kbd><span>Power toggle</span></li>
+            <li><kbd>X</kbd><span>Gameplay / Music</span></li>
+            <li><kbd>R</kbd><span>Randomize toggle</span></li>
+          </ul>
+          <div class="manual-controls">
+            <button type="button" id="powerToggle">Power</button>
+            <button type="button" id="modeToggle">Switch Mode</button>
+            <button type="button" id="randomToggle">Randomize</button>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-manual" data-panel="manual">
+          <div class="manual-book">
+            <div class="manual-page active" data-page="0">
+              <div class="manual-cover">
+                <span>NIGHT CITY ARCADE</span>
+                <h3>CABINET<br>MANUAL</h3>
+                <div class="cover-graphic"><i></i><i></i><i></i></div>
+                <small>MODEL RX-84 / OWNER'S EDITION</small>
+              </div>
+            </div>
+            <div class="manual-page" data-page="1">
+              <h3>01 / Getting Started</h3>
+              <p>Use the joystick or arrow keys to browse games and clips. A and S change the selected console family.</p>
+              <div class="manual-diagram joystick-diagram"><span>&uarr;</span><span>&larr;</span><b>&bull;</b><span>&rarr;</span><span>&darr;</span></div>
+            </div>
+            <div class="manual-page" data-page="2">
+              <h3>02 / Screen Modes</h3>
+              <p>Press Z to power the cabinet off or on. Press X to switch between Gameplay and Music presentation modes.</p>
+              <div class="manual-diagram"><kbd>Z</kbd><i>POWER</i><kbd>X</kbd><i>MODE</i></div>
+            </div>
+            <div class="manual-page" data-page="3">
+              <h3>03 / Randomizer</h3>
+              <p>Pull the randomize lever or press R to toggle random selection. The status appears in the Controls tab.</p>
+              <div class="manual-diagram lever-diagram"><span></span><b>RANDOM!</b></div>
+            </div>
+          </div>
+          <div class="manual-nav">
+            <button type="button" id="prevPage">Prev Page</button>
+            <span id="pageIndicator">Cover / 1 of 4</span>
+            <button type="button" id="nextPage">Next Page</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <div class="cabinet-wrap">
+      <section class="cabinet" aria-label="Arcade cabinet controls">
+        <div class="marquee">
+          <div class="logo-slot" id="consoleLogo" aria-label="Active console and game logos">
+            <img id="activeConsoleLogo" src="" alt="" hidden>
+            <img id="activeGameLogo" src="" alt="" hidden>
+          </div>
+        </div>
+
+        <div class="cabinet-body">
+          <div class="screen-bezel">
+            <div class="crt-screen" id="crtScreen">
+              <div class="screen-glow"></div>
+              <div class="placeholder-video">
+                <span>VIDEO SCREEN</span>
+                <small>YOUTUBE API HOOK</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="console-strip" aria-label="Decorative console logos">
+          <div class="platform-badge active" data-platform="Nintendo Switch"><img src="img/ns-logo.png" alt=""></div>
+          <div class="platform-badge" data-platform="Wii U"><img src="img/wii-u-logo.png" alt=""></div>
+          <div class="platform-badge" data-platform="Wii"><img src="img/wii-logo-transparent.png" alt=""></div>
+          <div class="platform-badge" data-platform="Nintendo DS"><img src="img/ds-logo.webp" alt=""></div>
+          <div class="platform-badge" data-platform="Web Games"><img src="img/web-logo.png" alt=""></div>
+        </aside>
+
+        <div class="control-deck">
+          <div class="joystick-zone">
+            <button class="joystick" id="joystick" type="button" aria-label="Joystick">
+              <span class="stick"></span>
+              <span class="control-label up" data-action="prev-game">PREV GAME</span>
+              <span class="control-label down" data-action="next-game">NEXT GAME</span>
+              <span class="control-label left" data-action="prev-clip">PREV CLIP</span>
+              <span class="control-label right" data-action="next-clip">NEXT CLIP</span>
+            </button>
+          </div>
+
+          <div class="platform-controls">
+            <button class="round-control" type="button" data-action="prev-console"><strong>A</strong><span>PREV<br>CONSOLE</span></button>
+            <button class="round-control" type="button" data-action="next-console"><strong>S</strong><span>NEXT<br>CONSOLE</span></button>
+          </div>
+
+          <div class="front-controls">
+            <button class="lever-control" type="button" data-action="randomize" aria-label="Randomize game">
+              <span class="lever"><i></i></span>
+              <small>RANDOMIZE GAME</small>
+            </button>
+            <button class="action-control power" type="button" data-action="power"><strong>Z</strong><span>POWER</span></button>
+            <button class="action-control mode" type="button" data-action="mode"><strong>X</strong><span>GAME / MUSIC</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="cabinet-toast" id="cabinetToast" aria-live="polite"></div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
