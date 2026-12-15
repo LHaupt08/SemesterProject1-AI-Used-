@@ -109,7 +109,7 @@ button { cursor: pointer; }
   padding: 4%;
   background: linear-gradient(145deg, #242b39, #11151d);
   border: clamp(4px, .7vw, 8px) solid #7d8798;
-  box-shadow: inset 0 0 14px rgba(0,0,0,.55), 0 8px 0 #090b10;
+  box-shadow: inset 0 0 14px rgba(0,0,0,.275), 0 8px 0 rgba(9,11,16,.50);
 }
 
 .logo-slot {
@@ -138,22 +138,56 @@ button { cursor: pointer; }
   position: absolute;
   z-index: 3;
   top: 16%;
-  left: 4%;
+  left: 6%;
   width: 90%;
   height: 51%;
-  background: linear-gradient(145deg, #303747 0 10%, #171b24 11% 100%);
-  border: clamp(5px, .8vw, 9px) solid #687287;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(circle, #17314a 0, #0a1722 58%, #05070a 100%);
+  border: 0;
   transform: none;
   box-shadow: inset 0 0 26px #050608, 0 12px 0 #090b10;
 }
 
 .screen-bezel {
   position: absolute;
-  inset: 7% 14% 8% 8%;
-  padding: 3.5%;
-  background: #090b10;
-  border: clamp(3px, .5vw, 6px) solid #4f586b;
-  box-shadow: inset 0 0 14px #000;
+  z-index: 2;
+  inset: 7% 7.5% 8% 6%;
+  padding: 1.5% 0 1.5% 1.5%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.cabinet-side {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  width: 6%;
+  background: linear-gradient(145deg, #303747 0 10%, #171b24 11% 100%);
+  border: clamp(2px, .35vw, 4px) solid #687287;
+  box-shadow: inset 0 0 12px #050608;
+}
+
+.cabinet-side-left {
+  left: -1.5%;
+  width: 7.5%;
+  border-left: clamp(5px, .8vw, 9px) solid #687287;
+  border-top: clamp(5px, .8vw, 9px) solid #687287;
+  border-bottom: clamp(5px, .8vw, 9px) solid #687287;
+  box-shadow: inset 0 0 12px #050608, 0 12px 0 #090b10;
+}
+.cabinet-side-right {
+  right: 0;
+  width: calc(7.5% + clamp(2px, .35vw, 4px));
+  z-index: 4;
+  border-left: clamp(5px, .8vw, 9px) solid #687287;
+  border-right: 0;
+  box-shadow: none;
+  border-top: clamp(5px, .8vw, 9px) solid #687287;
+  border-bottom: clamp(5px, .8vw, 9px) solid #687287;
+  box-shadow: inset 0 0 12px #050608, 0 12px 0 #090b10;
 }
 
 .crt-screen {
@@ -205,6 +239,7 @@ button { cursor: pointer; }
   padding: 6px;
   background: linear-gradient(145deg, #303747 0 10%, #171b24 11% 100%);
   border: clamp(3px, .5vw, 6px) solid #687287;
+  border-left: 0;
   box-shadow: inset 0 0 18px #050608, 4px 8px 0 #090b10;
 }
 
