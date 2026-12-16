@@ -146,7 +146,6 @@ button { cursor: pointer; }
     radial-gradient(circle, #17314a 0, #0a1722 58%, #05070a 100%);
   border: 0;
   transform: none;
-  box-shadow: inset 0 0 26px #050608, 0 12px 0 #090b10;
 }
 
 .screen-bezel {
@@ -182,12 +181,11 @@ button { cursor: pointer; }
   right: 0;
   width: calc(7.5% + clamp(2px, .35vw, 4px));
   z-index: 4;
+  box-shadow: none;
   border-left: clamp(5px, .8vw, 9px) solid #687287;
   border-right: 0;
-  box-shadow: none;
   border-top: clamp(5px, .8vw, 9px) solid #687287;
   border-bottom: clamp(5px, .8vw, 9px) solid #687287;
-  box-shadow: inset 0 0 12px #050608, 0 12px 0 #090b10;
 }
 
 .crt-screen {
@@ -240,7 +238,6 @@ button { cursor: pointer; }
   background: linear-gradient(145deg, #303747 0 10%, #171b24 11% 100%);
   border: clamp(3px, .5vw, 6px) solid #687287;
   border-left: 0;
-  box-shadow: inset 0 0 18px #050608, 4px 8px 0 #090b10;
 }
 
 .platform-badge {
@@ -324,7 +321,7 @@ button { cursor: pointer; }
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 77%;
+  top: 77%;
   width: 18%;
   height: 85%;
   transform: translateX(-50%);
