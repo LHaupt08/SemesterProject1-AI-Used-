@@ -131,28 +131,35 @@
         </aside>
 
         <div class="control-deck">
-          <div class="joystick-zone">
-            <button class="joystick" id="joystick" type="button" aria-label="Joystick">
-              <span class="stick"></span>
-              <span class="control-label up" data-action="prev-game">PREV GAME</span>
-              <span class="control-label down" data-action="next-game">NEXT GAME</span>
-              <span class="control-label left" data-action="prev-clip">PREV CLIP</span>
-              <span class="control-label right" data-action="next-clip">NEXT CLIP</span>
-            </button>
+          <div class="control-panel primary-controls">
+            <div class="joystick-zone">
+              <button class="joystick" id="joystick" type="button" aria-label="Joystick">
+                <span class="stick"></span>
+                <span class="joystick-plus-base" aria-hidden="true">
+                  <span class="pad-arrow up">&uarr;</span>
+                  <span class="pad-arrow down">&darr;</span>
+                  <span class="pad-arrow left">&larr;</span>
+                  <span class="pad-arrow right">&rarr;</span>
+                </span>
+                <span class="joystick-plus" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="platform-controls">
+              <button class="round-control" type="button" data-action="prev-console"><strong>A</strong><span>PREV<br>CONSOLE</span></button>
+              <button class="round-control" type="button" data-action="next-console"><strong>S</strong><span>NEXT<br>CONSOLE</span></button>
+            </div>
           </div>
 
-          <div class="platform-controls">
-            <button class="round-control" type="button" data-action="prev-console"><strong>A</strong><span>PREV<br>CONSOLE</span></button>
-            <button class="round-control" type="button" data-action="next-console"><strong>S</strong><span>NEXT<br>CONSOLE</span></button>
-          </div>
-
-          <div class="front-controls">
-            <button class="lever-control" type="button" data-action="randomize" aria-label="Randomize game">
-              <span class="lever"><i></i></span>
-              <small>RANDOMIZE GAME</small>
-            </button>
-            <button class="action-control power" type="button" data-action="power"><strong>Z</strong><span>POWER</span></button>
-            <button class="action-control mode" type="button" data-action="mode"><strong>X</strong><span>GAME / MUSIC</span></button>
+          <div class="control-panel secondary-controls">
+            <div class="front-controls">
+              <button class="lever-control" type="button" data-action="randomize" aria-label="Randomize game">
+                <span class="lever"><i></i></span>
+                <small>RANDOMIZE<br>GAME</small>
+              </button>
+              <button class="action-control power" type="button" data-action="power"><strong>Z</strong><span>POWER</span></button>
+              <button class="action-control mode" type="button" data-action="mode"><strong>X</strong><span>GAME / MUSIC</span></button>
+            </div>
           </div>
         </div>
       </section>
