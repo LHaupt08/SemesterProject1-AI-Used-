@@ -30,13 +30,7 @@
       <div class="tab-viewport">
         <section class="tab-panel active" id="tab-games" data-panel="games">
           <h3>Game Selection</h3>
-          <div class="console-list">
-            <label>Wii <select data-console="Wii"><option>Placeholder Wii Game 1</option><option>Placeholder Wii Game 2</option><option>Placeholder Wii Game 3</option></select></label>
-            <label>Wii U <select data-console="Wii U"><option>Placeholder Wii U Game 1</option><option>Placeholder Wii U Game 2</option><option>Placeholder Wii U Game 3</option></select></label>
-            <label>Nintendo Switch <select data-console="Nintendo Switch"><option>Placeholder Switch Game 1</option><option>Placeholder Switch Game 2</option><option>Placeholder Switch Game 3</option></select></label>
-            <label>Nintendo DS <select data-console="Nintendo DS"><option>Placeholder DS Game 1</option><option>Placeholder DS Game 2</option><option>Placeholder DS Game 3</option></select></label>
-            <label>Web Games <select data-console="Web Games"><option>Placeholder Web Game 1</option><option>Placeholder Web Game 2</option><option>Placeholder Web Game 3</option></select></label>
-          </div>
+          <div class="console-list" id="consoleList"></div>
         </section>
 
         <section class="tab-panel" id="tab-controls" data-panel="controls">
@@ -53,9 +47,9 @@
             <li><kbd>&rarr;</kbd><span>Next clip</span></li>
             <li><kbd>A</kbd><span>Previous console</span></li>
             <li><kbd>S</kbd><span>Next console</span></li>
-            <li><kbd>Z</kbd><span>Power toggle</span></li>
-            <li><kbd>X</kbd><span>Gameplay / Music</span></li>
-            <li><kbd>R</kbd><span>Randomize toggle</span></li>
+            <li><kbd>Z</kbd><span>Enter command mode / reset inputs</span></li>
+            <li><kbd>X</kbd><span>Gameplay / Music (records X in command mode)</span></li>
+            <li><kbd>R</kbd><span>Turn random selection on / exit command mode</span></li>
           </ul>
           <div class="manual-controls">
             <button type="button" id="powerToggle">Power</button>
@@ -77,17 +71,32 @@
             <div class="manual-page" data-page="1">
               <h3>01 / Getting Started</h3>
               <p>Use the joystick or arrow keys to browse games and clips. A and S change the selected console family.</p>
-              <div class="manual-diagram joystick-diagram"><span>&uarr;</span><span>&larr;</span><b>&bull;</b><span>&rarr;</span><span>&darr;</span></div>
+              <div class="manual-diagram joystick-controls-diagram" role="img" aria-label="Joystick and A and S console buttons">
+                <div class="joystick-diagram"><span>&uarr;</span><span>&larr;</span><b>&bull;</b><span>&rarr;</span><span>&darr;</span></div>
+                <div class="manual-button-pair">
+                  <div class="manual-button-unit"><kbd>A</kbd><span>PREV<br>CONSOLE</span></div>
+                  <div class="manual-button-unit"><kbd>S</kbd><span>NEXT<br>CONSOLE</span></div>
+                </div>
+              </div>
+              <div class="manual-doodle-spot" aria-hidden="true"></div>
             </div>
             <div class="manual-page" data-page="2">
               <h3>02 / Screen Modes</h3>
-              <p>Press Z to power the cabinet off or on. Press X to switch between Gameplay and Music presentation modes.</p>
+              <p>Press Z to enter command mode, where joystick directions and A, S, and X are recorded as inputs; press Z again to clear them. Pull the randomize lever to exit command mode and resume videos.</p>
+              <p>Outside command mode, press X to switch between Gameplay and Music. In command mode, X is recorded as an input.</p>
               <div class="manual-diagram"><kbd>Z</kbd><i>POWER</i><kbd>X</kbd><i>MODE</i></div>
+              <div class="manual-doodle-spot" aria-hidden="true"></div>
             </div>
             <div class="manual-page" data-page="3">
               <h3>03 / Randomizer</h3>
-              <p>Pull the randomize lever or press R to toggle random selection. The status appears in the Controls tab.</p>
+              <p>Pull the randomize lever or press R to turn random selection on. It stays on until you select a game with the joystick, A/S, or the hamburger menu.</p>
               <div class="manual-diagram lever-diagram"><span></span><b>RANDOM!</b></div>
+              <div class="manual-doodle-spot" aria-hidden="true"></div>
+            </div>
+            <div class="manual-page" data-page="4">
+              <h3>04 / Game Library</h3>
+              <p>Available video games by console:</p>
+              <div class="manual-game-catalog" id="manualGameCatalog" aria-label="Games with videos by console"></div>
             </div>
           </div>
           <div class="manual-nav">
@@ -113,9 +122,15 @@
           <div class="screen-bezel">
             <div class="crt-screen" id="crtScreen">
               <div class="screen-glow"></div>
+              <div class="command-screen" id="commandScreen" aria-hidden="true">
+                <span class="command-kicker">COMMAND MODE</span>
+                <h2>INPUT SEQUENCE</h2>
+                <output id="commandInputDisplay" aria-live="polite" aria-atomic="true">No inputs yet</output>
+                <small>JOYSTICK: UP / DOWN / LEFT / RIGHT &nbsp; A / S / X</small>
+              </div>
               <div class="placeholder-video">
                 <span>VIDEO SCREEN</span>
-                <small>YOUTUBE API HOOK</small>
+                <small>SELECT A VIDEO FROM THE MENU</small>
               </div>
             </div>
           </div>
@@ -146,8 +161,14 @@
             </div>
 
             <div class="platform-controls">
-              <button class="round-control" type="button" data-action="prev-console"><strong>A</strong><span>PREV<br>CONSOLE</span></button>
-              <button class="round-control" type="button" data-action="next-console"><strong>S</strong><span>NEXT<br>CONSOLE</span></button>
+              <div class="round-control-unit">
+                <button class="round-control" type="button" data-action="prev-console" aria-label="A: Previous console"><strong>A</strong></button>
+                <div class="control-label">PREV<br>CONSOLE</div>
+              </div>
+              <div class="round-control-unit">
+                <button class="round-control" type="button" data-action="next-console" aria-label="S: Next console"><strong>S</strong></button>
+                <div class="control-label">NEXT<br>CONSOLE</div>
+              </div>
             </div>
           </div>
 
@@ -157,8 +178,14 @@
                 <span class="lever"><i></i></span>
                 <small>RANDOMIZE<br>GAME</small>
               </button>
-              <button class="action-control power" type="button" data-action="power"><strong>Z</strong><span>POWER</span></button>
-              <button class="action-control mode" type="button" data-action="mode"><strong>X</strong><span>GAME / MUSIC</span></button>
+              <div class="action-control-unit">
+                <button class="action-control power" type="button" data-action="power" aria-label="Z: Command mode and reset inputs"><strong>Z</strong></button>
+                <div class="control-label">POWER</div>
+              </div>
+              <div class="action-control-unit">
+                <button class="action-control mode" type="button" data-action="mode" aria-label="X: Switch between gameplay and music"><strong>X</strong></button>
+                <div class="control-label">GAME /<br>MUSIC</div>
+              </div>
             </div>
           </div>
         </div>
