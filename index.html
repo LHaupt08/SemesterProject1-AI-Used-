@@ -78,20 +78,20 @@
                   <div class="manual-button-unit"><kbd>S</kbd><span>NEXT<br>CONSOLE</span></div>
                 </div>
               </div>
-              <div class="manual-doodle-spot" aria-hidden="true"></div>
+              <div class="manual-doodle-spot manual-code-spot"><code>&uarr; &uarr; &darr; &darr; &larr; &rarr; &larr; &rarr; A S X</code></div>
             </div>
             <div class="manual-page" data-page="2">
               <h3>02 / Screen Modes</h3>
               <p>Press Z to enter command mode, where joystick directions and A, S, and X are recorded as inputs; press Z again to clear them. Pull the randomize lever to exit command mode and resume videos.</p>
               <p>Outside command mode, press X to switch between Gameplay and Music. In command mode, X is recorded as an input.</p>
               <div class="manual-diagram"><kbd>Z</kbd><i>POWER</i><kbd>X</kbd><i>MODE</i></div>
-              <div class="manual-doodle-spot" aria-hidden="true"></div>
+              <div class="manual-doodle-spot manual-code-spot"><code>&larr; &rarr; &rarr; &rarr; X</code></div>
             </div>
             <div class="manual-page" data-page="3">
               <h3>03 / Randomizer</h3>
               <p>Pull the randomize lever or press R to turn random selection on. It stays on until you select a game with the joystick, A/S, or the hamburger menu.</p>
               <div class="manual-diagram lever-diagram"><span></span><b>RANDOM!</b></div>
-              <div class="manual-doodle-spot" aria-hidden="true"></div>
+              <div class="manual-doodle-spot manual-code-spot"><code>&uarr; &rarr; &darr; &larr; X</code></div>
             </div>
             <div class="manual-page" data-page="4">
               <h3>04 / Game Library</h3>
@@ -123,10 +123,56 @@
             <div class="crt-screen" id="crtScreen">
               <div class="screen-glow"></div>
               <div class="command-screen" id="commandScreen" aria-hidden="true">
-                <span class="command-kicker">COMMAND MODE</span>
-                <h2>INPUT SEQUENCE</h2>
+                <span class="command-kicker" id="commandKicker">COMMAND MODE</span>
+                <h2 id="commandTitle">INPUT SEQUENCE</h2>
                 <output id="commandInputDisplay" aria-live="polite" aria-atomic="true">No inputs yet</output>
-                <small>JOYSTICK: UP / DOWN / LEFT / RIGHT &nbsp; A / S / X</small>
+                <small id="commandHint">JOYSTICK: UP / DOWN / LEFT / RIGHT &nbsp; A / S / X</small>
+                <div class="secret-scene" id="secretScene" aria-hidden="true" role="img" aria-label="An original pixel-art explorer collides with a small robot and loses a life.">
+                  <div class="scene-hud">
+                    <span>PLAYER 1</span>
+                    <span class="scene-lives">LIVES <span class="scene-lives-before">3</span><span class="scene-lives-after">2</span></span>
+                  </div>
+                  <div class="scene-stage">
+                    <span class="scene-star star-one" aria-hidden="true"></span>
+                    <span class="scene-star star-two" aria-hidden="true"></span>
+                    <span class="scene-cloud" aria-hidden="true"></span>
+                    <div class="scene-platform" aria-hidden="true"></div>
+                    <svg class="scene-hero" viewBox="0 0 14 16" aria-hidden="true" shape-rendering="crispEdges">
+                      <rect x="6" y="0" width="2" height="2" fill="#f5d76e"/>
+                      <rect x="4" y="2" width="6" height="4" fill="#42d9c1"/>
+                      <rect x="5" y="3" width="4" height="2" fill="#14253d"/>
+                      <rect x="4" y="6" width="6" height="5" fill="#f29b4b"/>
+                      <rect x="2" y="7" width="2" height="3" fill="#42d9c1"/>
+                      <rect x="10" y="7" width="2" height="3" fill="#42d9c1"/>
+                      <rect x="4" y="11" width="3" height="3" fill="#7562c4"/>
+                      <rect x="7" y="11" width="3" height="3" fill="#7562c4"/>
+                      <rect x="3" y="14" width="4" height="2" fill="#202c49"/>
+                      <rect x="7" y="14" width="4" height="2" fill="#202c49"/>
+                    </svg>
+                    <svg class="scene-enemy" viewBox="0 0 16 14" aria-hidden="true" shape-rendering="crispEdges">
+                      <rect x="7" y="0" width="2" height="3" fill="#f5d76e"/>
+                      <rect x="6" y="2" width="4" height="2" fill="#c285f4"/>
+                      <rect x="3" y="4" width="10" height="7" fill="#9958d1"/>
+                      <rect x="1" y="6" width="2" height="3" fill="#c285f4"/>
+                      <rect x="13" y="6" width="2" height="3" fill="#c285f4"/>
+                      <rect x="5" y="6" width="2" height="2" fill="#fff1a8"/>
+                      <rect x="9" y="6" width="2" height="2" fill="#fff1a8"/>
+                      <rect x="5" y="7" width="1" height="1" fill="#282047"/>
+                      <rect x="10" y="7" width="1" height="1" fill="#282047"/>
+                      <rect x="4" y="11" width="3" height="3" fill="#593b91"/>
+                      <rect x="9" y="11" width="3" height="3" fill="#593b91"/>
+                    </svg>
+                    <span class="scene-impact" aria-hidden="true">✦</span>
+                  </div>
+                  <div class="scene-ending">LIFE LOST</div>
+                </div>
+                <div class="secret-message-screen" id="secretMessage" aria-hidden="true" role="status" aria-live="polite">
+                  <img class="secret-flyer" src="img/spinning.gif" alt="" aria-hidden="true">
+                  <span class="secret-message-kicker" id="secretMessageKicker">ARCADE TRANSMISSION</span>
+                  <h2 id="secretMessageTitle">BONUS ROUND!</h2>
+                  <p id="secretMessageBody">Your next high score is waiting!</p>
+                  <small>PRESS Z TO RESET INPUTS</small>
+                </div>
               </div>
               <div class="placeholder-video">
                 <span>VIDEO SCREEN</span>

@@ -6,10 +6,26 @@
     randomize: false,
     commandMode: false,
     commandInputs: [],
+    matchedSecretCode: null,
     consoleIndex: 0,
     gameIndex: 0,
     clipIndex: 0
   };
+
+  const secretCodes = [
+    {
+      sequence: ["UP", "UP", "DOWN", "DOWN", "LEFT", "RIGHT", "LEFT", "RIGHT", "A", "S", "X"],
+      reward: "life-loss"
+    },
+    {
+      sequence: ["LEFT", "RIGHT", "RIGHT", "RIGHT", "X"],
+      reward: "bonus-message"
+    },
+    {
+      sequence: ["UP", "RIGHT", "DOWN", "LEFT", "X"],
+      reward: "verification-message"
+    }
+  ];
 
   const consoles = [
     "Nintendo Switch",
@@ -614,9 +630,49 @@
 
   function renderCommandInputs() {
     const display = document.getElementById("commandInputDisplay");
-    display.textContent = cabinetState.commandInputs.length
-      ? cabinetState.commandInputs.join("  ")
-      : "No inputs yet";
+    const secretCodeReward = cabinetState.matchedSecretCode
+      ? cabinetState.matchedSecretCode.reward
+      : null;
+    const secretCodeMessage = Boolean(secretCodeReward);
+    const lifeLost = secretCodeReward === "life-loss";
+    const bonusMessage = secretCodeReward === "bonus-message";
+    const verificationMessage = secretCodeReward === "verification-message";
+    const messageFound = bonusMessage || verificationMessage;
+    const messageContent = verificationMessage
+      ? {
+          kicker: "SYSTEM CHECK",
+          title: "CODE VERIFIED",
+          body: "Your new secret code works!"
+        }
+      : {
+          kicker: "ARCADE TRANSMISSION",
+          title: "BONUS ROUND!",
+          body: "Your next high score is waiting!"
+        };
+    const commandScreen = document.getElementById("commandScreen");
+    commandScreen.classList.toggle("secret-code-found", lifeLost);
+    commandScreen.classList.toggle("secret-message-found", messageFound);
+    commandScreen.classList.toggle("secret-message-with-flyer", bonusMessage);
+    document.getElementById("secretScene").setAttribute("aria-hidden", String(!lifeLost));
+    const secretMessage = document.getElementById("secretMessage");
+    secretMessage.setAttribute("aria-hidden", String(!messageFound));
+    document.getElementById("secretMessageKicker").textContent = messageContent.kicker;
+    document.getElementById("secretMessageTitle").textContent = messageContent.title;
+    document.getElementById("secretMessageBody").textContent = messageContent.body;
+    document.getElementById("commandKicker").textContent = secretCodeMessage
+      ? "SECRET CODE FOUND"
+      : "COMMAND MODE";
+    document.getElementById("commandTitle").textContent = secretCodeMessage
+      ? bonusMessage ? "BONUS ROUND!" : "KONAMI CODE"
+      : "INPUT SEQUENCE";
+    display.textContent = secretCodeMessage
+      ? bonusMessage ? "Your next high score is waiting!" : "You found the secret!"
+      : cabinetState.commandInputs.length
+        ? cabinetState.commandInputs.join("  ")
+        : "No inputs yet";
+    document.getElementById("commandHint").textContent = secretCodeMessage
+      ? "PRESS Z TO RESET INPUTS"
+      : "JOYSTICK: UP / DOWN / LEFT / RIGHT  A / S / X";
   }
 
   function enterCommandMode() {
@@ -632,6 +688,7 @@
 
   function resetCommandInputs() {
     cabinetState.commandInputs = [];
+    cabinetState.matchedSecretCode = null;
     renderCommandInputs();
     showToast("Command inputs reset");
   }
@@ -640,6 +697,7 @@
     if (!cabinetState.commandMode) return;
     cabinetState.commandMode = false;
     cabinetState.commandInputs = [];
+    cabinetState.matchedSecretCode = null;
     document.getElementById("crtScreen").classList.remove("command-mode");
     document.getElementById("commandScreen").setAttribute("aria-hidden", "true");
     renderCommandInputs();
@@ -659,6 +717,13 @@
     const input = inputLabels[action];
     if (!input) return false;
     cabinetState.commandInputs.push(input);
+    if (!cabinetState.matchedSecretCode) {
+      const matchingCode = secretCodes.find(({ sequence }) =>
+        cabinetState.commandInputs.length >= sequence.length &&
+        cabinetState.commandInputs.slice(-sequence.length).every((value, index) => value === sequence[index])
+      );
+      if (matchingCode) cabinetState.matchedSecretCode = matchingCode;
+    }
     renderCommandInputs();
     showToast(`Input: ${input}`);
     return true;
