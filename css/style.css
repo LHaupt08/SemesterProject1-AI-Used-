@@ -23,10 +23,31 @@ html, body {
 body {
   font-family: "Arial Black", "Trebuchet MS", sans-serif;
   color: #f6f8ff;
-  background:
+  background-color: #090b10;
+  background-image:
     radial-gradient(circle at 50% 42%, rgba(74, 92, 150, .16), transparent 24rem),
-    linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%) 0 0 / 18px 18px,
-    #090b10;
+    linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%);
+  background-size: auto, 18px 18px;
+  transition: color .45s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(80, 148, 175, .18), transparent 24rem),
+    linear-gradient(135deg, rgba(255,255,255,.55) 25%, transparent 25%),
+    #e8eef1;
+  background-size: auto, 18px 18px, auto;
+  transform: translate(-100%, 100%);
+  pointer-events: none;
+  transition: transform .75s cubic-bezier(.76, 0, .24, 1);
+}
+
+body.light-mode::before {
+  transform: translate(0, 0);
 }
 
 button, select { font: inherit; }
@@ -34,6 +55,7 @@ button { cursor: pointer; }
 
 .room {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 100vh;
   overflow: hidden;
@@ -63,6 +85,7 @@ button { cursor: pointer; }
   display: grid;
   place-content: center;
   gap: 5px;
+  transition: background-color .45s ease, border-color .45s ease, box-shadow .45s ease;
 }
 
 .hamburger span {
@@ -71,7 +94,7 @@ button { cursor: pointer; }
   height: 3px;
   border-radius: 3px;
   background: var(--cyan);
-  transition: transform .25s, opacity .25s;
+  transition: transform .25s, opacity .25s, background-color .45s ease;
 }
 
 .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
@@ -1004,7 +1027,8 @@ button { cursor: pointer; }
   border-right: 1px solid rgba(93,225,255,.35);
   box-shadow: 18px 0 50px rgba(0,0,0,.65);
   transform: translateX(-101%);
-  transition: transform .38s cubic-bezier(.2,.75,.25,1);
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), background-color .45s ease,
+    color .45s ease, border-color .45s ease, box-shadow .45s ease;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -1148,6 +1172,77 @@ button { cursor: pointer; }
   transition: .25s;
 }
 .cabinet-toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+body.light-mode {
+  color-scheme: light;
+  color: #202a35;
+}
+
+body.light-mode .hamburger {
+  --cyan: #087c99;
+  background: rgba(248,251,252,.96);
+  border-color: rgba(8,124,153,.42);
+  box-shadow: 0 8px 24px rgba(34,53,65,.2), inset 0 0 16px rgba(8,124,153,.08);
+}
+
+body.light-mode .cabinet-wrap { color: #f6f8ff; }
+
+.drawer-header,
+.drawer-kicker,
+.close-menu,
+.tab-panel h3,
+.console-item,
+.console-item > summary,
+.game-item,
+.game-item > summary,
+.video-option,
+.status-grid div,
+.status-grid span,
+.status-grid strong,
+.control-reference li,
+.control-reference kbd,
+.manual-controls button,
+.manual-nav button,
+.manual-nav span {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, box-shadow .45s ease;
+}
+
+body.light-mode .menu-drawer {
+  --cyan: #087c99;
+  --pink: #b82e70;
+  --yellow: #8a5a00;
+  --green: #237347;
+  background: rgba(246,249,250,.99);
+  color: #202a35;
+  border-right-color: rgba(8,124,153,.35);
+  box-shadow: 18px 0 50px rgba(34,53,65,.22);
+}
+
+body.light-mode .drawer-header { border-bottom-color: #cbd5da; }
+body.light-mode .close-menu { color: #202a35; }
+body.light-mode .menu-tabs { border-bottom-color: #c5d0d5; }
+body.light-mode .tab-button { background: #e6ecef; color: #53636e; }
+body.light-mode .tab-button.active { background: #d7e3e8; }
+body.light-mode .tab-panel h3 { color: #202a35; }
+body.light-mode .console-item { border-color: #c5d0d5; background: #edf2f4; }
+body.light-mode .game-item { border-top-color: #d4dde1; }
+body.light-mode .game-item > summary { color: #26343e; }
+body.light-mode .video-option { border-color: #c2cdd2; background: #f8fafb; color: #26343e; }
+body.light-mode .video-option:hover,
+body.light-mode .video-option:focus-visible { background: #e1edf1; }
+body.light-mode .status-grid div { border-color: #c5d0d5; background: #edf2f4; }
+body.light-mode .status-grid span { color: #53636e; }
+body.light-mode .control-reference li { border-bottom-color: #d4dde1; }
+body.light-mode .control-reference kbd { background: #e1e8eb; color: #805500; box-shadow: 0 3px 0 #bcc8ce; }
+body.light-mode .manual-controls button,
+body.light-mode .manual-nav button { border-color: #b9c6cc; background: #e6ecef; color: #26343e; }
+body.light-mode .manual-nav span { color: #53636e; }
+
+body.light-mode .cabinet-toast {
+  --cyan: #087c99;
+  border-color: rgba(8,124,153,.42);
+  background: rgba(248,251,252,.96);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .command-screen.secret-code-found .scene-hero { left: 53%; transform: rotate(180deg); opacity: 0; animation: none; }

@@ -22,7 +22,7 @@
       reward: "bonus-message"
     },
     {
-      sequence: ["UP", "RIGHT", "DOWN", "LEFT", "X"],
+      sequence: ["DOWN", "LEFT", "A", "LEFT", "UP"],
       reward: "verification-message"
     }
   ];
@@ -638,17 +638,33 @@
     const bonusMessage = secretCodeReward === "bonus-message";
     const verificationMessage = secretCodeReward === "verification-message";
     const messageFound = bonusMessage || verificationMessage;
-    const messageContent = verificationMessage
-      ? {
-          kicker: "SYSTEM CHECK",
-          title: "CODE VERIFIED",
-          body: "Your new secret code works!"
-        }
-      : {
-          kicker: "ARCADE TRANSMISSION",
-          title: "BONUS ROUND!",
-          body: "Your next high score is waiting!"
-        };
+    const lightMode = document.body.classList.contains("light-mode");
+    const messageContent = {
+      "bonus-message": {
+        kicker: "ARCADE TRANSMISSION",
+        title: "BONUS ROUND!",
+        body: "Your next high score is waiting!"
+      },
+      "verification-message": {
+        kicker: "THEME SHIFT",
+        title: lightMode ? "LIGHT MODE" : "DARK MODE",
+        body: lightMode ? "Light mode activated!" : "Dark mode restored!"
+      }
+    }[secretCodeReward] || {
+      kicker: "ARCADE TRANSMISSION",
+      title: "BONUS ROUND!",
+      body: "Your next high score is waiting!"
+    };
+    const secretCodeTitle = {
+      "life-loss": "KONAMI CODE",
+      "bonus-message": "BONUS ROUND!",
+      "verification-message": lightMode ? "LIGHT MODE" : "DARK MODE"
+    }[secretCodeReward];
+    const secretCodeDisplay = {
+      "life-loss": "You found the secret!",
+      "bonus-message": "Your next high score is waiting!",
+      "verification-message": lightMode ? "Light mode activated!" : "Dark mode restored!"
+    }[secretCodeReward];
     const commandScreen = document.getElementById("commandScreen");
     commandScreen.classList.toggle("secret-code-found", lifeLost);
     commandScreen.classList.toggle("secret-message-found", messageFound);
@@ -663,10 +679,10 @@
       ? "SECRET CODE FOUND"
       : "COMMAND MODE";
     document.getElementById("commandTitle").textContent = secretCodeMessage
-      ? bonusMessage ? "BONUS ROUND!" : "KONAMI CODE"
+      ? secretCodeTitle
       : "INPUT SEQUENCE";
     display.textContent = secretCodeMessage
-      ? bonusMessage ? "Your next high score is waiting!" : "You found the secret!"
+      ? secretCodeDisplay
       : cabinetState.commandInputs.length
         ? cabinetState.commandInputs.join("  ")
         : "No inputs yet";
@@ -722,7 +738,12 @@
         cabinetState.commandInputs.length >= sequence.length &&
         cabinetState.commandInputs.slice(-sequence.length).every((value, index) => value === sequence[index])
       );
-      if (matchingCode) cabinetState.matchedSecretCode = matchingCode;
+      if (matchingCode) {
+        cabinetState.matchedSecretCode = matchingCode;
+        if (matchingCode.reward === "verification-message") {
+          document.body.classList.toggle("light-mode");
+        }
+      }
     }
     renderCommandInputs();
     showToast(`Input: ${input}`);
