@@ -110,6 +110,8 @@ button { cursor: pointer; }
   height: min(92vh, calc(var(--cabinet-width) * 1.22));
   max-height: 92vh;
   transform: translate(-50%, -50%);
+  perspective: 1500px;
+  perspective-origin: 60% 48%;
   display: grid;
   place-items: center;
   container-type: inline-size;
@@ -120,7 +122,23 @@ button { cursor: pointer; }
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 28px 24px rgba(0,0,0,.72));
-  transform: none;
+  transform: rotateY(-6deg);
+  transform-style: preserve-3d;
+}
+
+.cabinet::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 15%;
+  left: 6%;
+  width: 90%;
+  height: 77%;
+  border-right: clamp(14px, 2vw, 24px) solid #465163;
+  background: linear-gradient(145deg, #303949, #131923 72%);
+  box-shadow: 12px 0 8px rgba(0,0,0,.42);
+  transform: translate3d(20px, 8px, -40px);
+  pointer-events: none;
 }
 
 .marquee {
@@ -128,14 +146,15 @@ button { cursor: pointer; }
   z-index: 5;
   top: 1%;
   left: 4%;
-  width: 92%;
-  height: 17%;
+  width: 79.2%;
+  height: 13.6%;
   display: grid;
   place-items: center;
   padding: 2%;
   background: linear-gradient(145deg, #242b39, #11151d);
   border: clamp(4px, .7vw, 8px) solid #7d8798;
   box-shadow: inset 0 0 14px rgba(0,0,0,.275), 0 8px 0 rgba(9,11,16,.50);
+  transform: translateZ(8px);
 }
 
 .logo-slot {
@@ -170,13 +189,13 @@ button { cursor: pointer; }
   z-index: 3;
   top: 16%;
   left: 6%;
-  width: 90%;
+  width: 84%;
   height: 51%;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
     radial-gradient(circle, #17314a 0, #0a1722 58%, #05070a 100%);
   border: 0;
-  transform: none;
+  transform-style: preserve-3d;
 }
 
 .screen-bezel {
@@ -207,6 +226,7 @@ button { cursor: pointer; }
   border-top: clamp(5px, .8vw, 9px) solid #687287;
   border-bottom: clamp(5px, .8vw, 9px) solid #687287;
   box-shadow: inset 0 0 12px #050608, 0 12px 0 #090b10;
+  transform: translateZ(5px);
 }
 .cabinet-side-right {
   right: 0;
@@ -217,6 +237,7 @@ button { cursor: pointer; }
   border-right: 0;
   border-top: clamp(5px, .8vw, 9px) solid #687287;
   border-bottom: clamp(5px, .8vw, 9px) solid #687287;
+  transform: translateY(-2.4%) translateZ(8px);
 }
 
 .crt-screen {
@@ -601,9 +622,9 @@ button { cursor: pointer; }
 .console-strip {
   position: absolute;
   z-index: 2;
-  top: 1%;
-  right: -21%;
-  width: 25%;
+  top: .9%;
+  right: -15.2%;
+  width: 23.8%;
   height: 98.2%;
   display: flex;
   flex-direction: column;
@@ -612,6 +633,8 @@ button { cursor: pointer; }
   background: linear-gradient(145deg, #303747 0 10%, #171b24 11% 100%);
   border: clamp(3px, .5vw, 6px) solid #687287;
   border-left: 0;
+  transform: skewY(2deg) rotateY(-12deg) translateZ(8px);
+  transform-origin: left center;
 }
 
 .platform-badge {
@@ -650,14 +673,15 @@ button { cursor: pointer; }
   bottom: 1%;
   width: 92%;
   height: 36%;
-  background: linear-gradient(165deg, #5a6475 0 8%, #252b37 9% 76%, #151920 77%);
-  border: clamp(5px, .8vw, 9px) solid #7c8799;
-  box-shadow: inset 0 0 24px #11141a, 0 14px 0 #07080b;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1.1fr .9fr;
   gap: 0;
-  padding: 1% 2%;
+  padding: 0 2%;
+  transform-style: preserve-3d;
 }
 
 .control-deck button {
@@ -667,11 +691,25 @@ button { cursor: pointer; }
 .control-panel {
   position: relative;
   height: 100%;
-  background: transparent;
+  border: clamp(4px, .7vw, 8px) solid #7c8799;
 }
 
 .primary-controls {
-  border-bottom: 1px solid rgba(12, 15, 21, .5);
+  background: linear-gradient(165deg, #687486 0 8%, #303847 9% 76%, #1b2029 77%);
+  box-shadow: inset 0 0 24px #11141a, 0 8px 0 #07080b;
+  transform: perspective(1000px) rotateX(23deg) translateZ(12px);
+  transform-origin: 50% 100%;
+  left: -1.75%;
+  top: 7.5%;
+}
+
+.secondary-controls {
+  background: linear-gradient(165deg, #424c5c 0 8%, #222833 9% 76%, #121720 77%);
+  box-shadow: inset 0 0 20px #11141a, 0 10px 0 #07080b;
+  transform: perspective(1100px) rotateX(4deg) translateZ(14px);
+  transform-origin: 50% 0;
+  left: -1.75%;
+  top: calc(1.4cqw - 2.6px);
 }
 
 .joystick-zone {
@@ -1260,6 +1298,9 @@ body.light-mode .cabinet-toast {
 
 @media (max-width: 520px) {
   .cabinet-wrap { transform: translate(-60.5%, -50%); }
+  .console-strip { right: -15.8%; }
+  .primary-controls,
+  .secondary-controls { left: -2.1%; }
   .drawer-header { padding-left: 72px; }
 }
 
